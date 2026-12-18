@@ -1,0 +1,218 @@
+.anniversary-opening {
+  --anniversary-paper: #f6e7cd;
+  --anniversary-ink: #392d26;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  color: var(--anniversary-paper);
+  background: radial-gradient(ellipse at 50% 37%, #503630 0%, #2c2322 54%, #1d191b 100%);
+  color-scheme: dark;
+  text-align: center;
+}
+
+.anniversary-opening::backdrop {
+  background: #1d191b;
+}
+
+.anniversary-opening-inner {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: clamp(24px, 6vw, 64px) 20px;
+}
+
+.anniversary-invitation,
+.anniversary-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 820px);
+}
+
+.anniversary-date {
+  color: #dcc0a2;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.anniversary-opening h1 {
+  margin: 10px 0 clamp(22px, 5vw, 44px);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.anniversary-open-envelope {
+  display: grid;
+  justify-items: center;
+  gap: 25px;
+  background: transparent;
+  border: 0;
+}
+
+.anniversary-envelope {
+  position: relative;
+  display: grid;
+  width: clamp(200px, 55vw, 290px);
+  aspect-ratio: 1.6;
+  place-items: center;
+  isolation: isolate;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #e6cda6, #c9a479);
+  box-shadow: 0 24px 50px #130c0b88;
+  transition: transform 220ms ease;
+}
+
+.anniversary-envelope::before,
+.anniversary-envelope::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.anniversary-envelope::before {
+  background: #dec099;
+  clip-path: polygon(0 0, 50% 63%, 0 100%);
+}
+
+.anniversary-envelope::after {
+  background: linear-gradient(30deg, #e6c99e, #ccab80);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.anniversary-envelope-flap {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, #f7e6c7, #dabc92);
+  clip-path: polygon(0 0, 100% 0, 50% 68%);
+}
+
+.anniversary-seal {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-top: 12%;
+  border: 2px solid #b7736d;
+  border-radius: 50%;
+  background: #803d40;
+  color: #f6d9c6;
+  box-shadow: 0 3px 7px #4d222a66, inset 0 0 0 2px #69282e;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+}
+
+.anniversary-open-envelope:is(:hover, :focus-visible) .anniversary-envelope {
+  transform: translateY(-4px);
+}
+
+.anniversary-primary,
+.anniversary-skip {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.anniversary-primary {
+  border: 1px solid #dfc6a5;
+  background: var(--anniversary-paper);
+  color: var(--anniversary-ink);
+  font-weight: 650;
+}
+
+.anniversary-primary span {
+  font-size: 1.1em;
+}
+
+.anniversary-skip {
+  margin-top: 7px;
+  border: 0;
+  background: transparent;
+  color: #e0c8b5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.anniversary-opening button:focus-visible {
+  outline: 2px solid #f6e7cd;
+  outline-offset: 4px;
+}
+
+.anniversary-photo-strip {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(7px, 2vw, 16px);
+  margin: 0 0 clamp(24px, 5vw, 40px);
+}
+
+.anniversary-photo {
+  display: grid;
+  width: min(30%, 244px);
+  min-width: 0;
+  align-items: center;
+  margin: 0;
+  padding: clamp(4px, 1.2vw, 10px);
+  border-radius: 3px;
+  background: #e9d8ba;
+  box-shadow: 0 9px 20px #170e0e66;
+  animation: anniversary-photo-enter 360ms ease-out both;
+}
+
+.anniversary-photo:nth-child(2) { animation-delay: 90ms; }
+.anniversary-photo:nth-child(3) { animation-delay: 180ms; }
+
+.anniversary-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(90px, 26vw, 205px);
+  background: #d5c1a5;
+  object-fit: contain;
+}
+
+@keyframes anniversary-photo-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anniversary-reduced-motion .anniversary-envelope,
+.anniversary-reduced-motion .anniversary-photo,
+.anniversary-reduced-motion .anniversary-open-envelope:is(:hover, :focus-visible) .anniversary-envelope {
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anniversary-envelope,
+  .anniversary-photo {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .anniversary-open-envelope:is(:hover, :focus-visible) .anniversary-envelope {
+    transform: none;
+  }
+}
