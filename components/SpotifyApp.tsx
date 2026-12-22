@@ -1,5 +1,6 @@
 'use client';
 
+import { Treasure } from '@/components/Collection';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ExternalLink, Link2, ListMusic, Plus, Trash2 } from 'lucide-react';
 import { kindLabels, parseSpotifyLink, type SpotifyKind } from '@/lib/spotify-embed';
@@ -74,7 +75,7 @@ export default function SpotifyApp() {
       <p className="spotify-local-note">Daftar tautan tersimpan di browser ini.</p>
     </aside>
     <main className="spotify-main">
-      <div className="spotify-heading"><small>SPOTIFY DI MEMORY DESKTOP</small><h2>{current ? current.label : 'Musikmu, di desktop ini.'}</h2><p>Putar tautan Spotify melalui pemutar resminya di jendela ini.</p></div>
+      <Treasure place="spotify"/><div className="spotify-heading"><small>SPOTIFY DI MEMORY DESKTOP</small><h2>{current ? current.label : 'Musikmu, di desktop ini.'}</h2><p>Putar tautan Spotify melalui pemutar resminya di jendela ini.</p></div>
       <div className="spotify-service-row"><span>Sudah punya akun Spotify? Masuk langsung melalui Spotify jika pemutar memintanya.</span><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Buka Spotify <ExternalLink size={14}/></a></div>
       <form className="spotify-add" onSubmit={addLink}><label htmlFor="spotify-link"><Link2 size={16}/> Tautan Spotify</label><div className="spotify-input-row"><input id="spotify-link" type="text" inputMode="url" autoComplete="off" value={input} onChange={e => { setInput(e.target.value); if (error) setError(''); }} placeholder="https://open.spotify.com/playlist/..."/><button type="submit"><Plus size={16}/> Tambah</button></div><input className="spotify-label-input" type="text" maxLength={60} value={label} onChange={e => setLabel(e.target.value)} placeholder="Nama di daftar (opsional)" aria-label="Nama di daftar (opsional)"/>{error && <p className="spotify-error" role="alert">{error}</p>}</form>
       {current ? <section className="spotify-player-panel"><div className="spotify-player-head"><div><span className="spotify-playing-dot"/><span>{kindLabels[current.kind]} · {current.label}</span></div><a href={current.url} target="_blank" rel="noopener noreferrer">Buka di Spotify <ExternalLink size={14}/></a></div><iframe key={current.key} title={`Pemutar Spotify: ${current.label}`} src={current.embedUrl} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen loading="eager" width="100%" height="100%"/></section> : <div className="spotify-empty"><SpotifyMark size={56}/><h3>Mulai dari tautan favoritmu</h3><p>Di Spotify, pilih Bagikan → Salin tautan, lalu tempel di atas. Tautan lagu, album, playlist, artis, dan podcast didukung.</p></div>}

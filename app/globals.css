@@ -28,3 +28,19 @@
 .music-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 18px;padding:19px;border:1px dashed var(--separator);border-radius:10px;color:var(--label-primary)}
 .music-empty b{font-size:14px}.music-empty span{line-height:1.5;color:var(--label-secondary)}.music-empty small{color:var(--label-secondary)}
 .music-empty button{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:0;border-radius:7px;background:var(--accent);color:white;font-weight:600}
+
+/* Keep every launcher, including ?, reachable on narrow screens. */
+@media (max-width: 510px) {
+  .dock { gap: 0; padding-inline: 4px; }
+  .dock .dock-item { padding-inline: 1px; }
+  .dock .dock-separator { margin-inline: 2px; height: 8vw; }
+  .dock .dock-item .app-icon {
+    width: min(42px, calc(10.6vw - 4px)) !important;
+    height: min(42px, calc(10.6vw - 4px)) !important;
+    border-radius: 22%;
+  }
+  .dock .app-icon > svg { max-width: 64%; max-height: 64%; }
+  .dock .flower { font-size: min(42px, 9vw); }
+  .dock .finder-face { font-size: min(16px, 3.5vw); line-height: 3vw; }
+  .dock .icon-question span { font-size: min(28px, 6vw) !important; }
+}

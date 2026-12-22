@@ -27,6 +27,7 @@ export const demoFiles: ArchiveFile[] = [
  {id:'letter-2',name:'23.12.23.txt',kind:'document',parent:'letters',date:'',size:'1 KB',content:['SOOOO, i was just wondering if you want to be my bf?? cz like every night, my heart always feels like kuenceng yk','idk tp i still love u omg ky bye udh gamau on wa','dag dig dug, AND EVERY NIGHT I ALWAYS MIMPIIN LUUUUUU','tp kalo u nolak si gapapa, u yang pilih aja'].join('\n\n')},
 ];
 export const wallpapers = [
+ {id:"lagoon",name:"Lagoon",style:`url(${import.meta.env.BASE_URL}assets/lagoon.svg)`},
  {id:'sonoma',name:'Sonoma Hills',style:`url(${import.meta.env.BASE_URL}assets/sonoma-inspired.png)`},
  {id:'evening',name:'Evening Glow',style:'linear-gradient(130deg,#192755 0%,#575aa5 30%,#d890a4 58%,#f6b76c 78%,#725942 100%)'},
  {id:'coast',name:'Coastal Blue',style:'radial-gradient(ellipse at 25% 25%,#89c7d9 0%,#3d82aa 34%,#164773 67%,#092945 100%)'},

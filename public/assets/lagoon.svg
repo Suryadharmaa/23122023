@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2=".95" y2=".32">
+<stop stop-color="#273685"/><stop offset=".48" stop-color="#0c6dd5"/><stop offset=".85" stop-color="#6896fa"/><stop offset="1" stop-color="#c7bbfc"/>
+</linearGradient>
+<linearGradient id="crest" x1=".12" y1="0" x2=".74" y2="1">
+<stop stop-color="#e6f9ff"/><stop offset=".08" stop-color="#7fdaff"/><stop offset=".29" stop-color="#22a5ee"/><stop offset=".6" stop-color="#0c5dd5"/><stop offset="1" stop-color="#222780"/>
+</linearGradient>
+<linearGradient id="arc" x1=".38" y1="0" x2=".73" y2=".9">
+<stop stop-color="#b6fbff"/><stop offset=".13" stop-color="#56e2f1"/><stop offset=".43" stop-color="#0382c8"/><stop offset=".65" stop-color="#1949c7"/><stop offset="1" stop-color="#171556"/>
+</linearGradient>
+<linearGradient id="light" x1=".1" x2=".9" y2=".4">
+<stop stop-color="#1758bc"/><stop offset=".36" stop-color="#99edff"/><stop offset=".64" stop-color="#fbfdff"/><stop offset="1" stop-color="#77bdff"/>
+</linearGradient>
+<radialGradient id="deep" cx=".48" cy=".15" r=".82">
+<stop stop-color="#2779fc"/><stop offset=".47" stop-color="#183ca1"/><stop offset="1" stop-color="#0a163f"/>
+</radialGradient>
+<linearGradient id="tide" x1="0" y1=".4" x2=".88" y2=".7">
+<stop stop-color="#201d68"/><stop offset=".35" stop-color="#4441c8"/><stop offset=".75" stop-color="#9388ff"/><stop offset="1" stop-color="#f3c8fb"/>
+</linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<path fill="url(#tide)" d="M500 0C900 425 1190 360 1600 62V0Z"/>
+<path fill="url(#crest)" d="M0 0H360C690 190 1270 640 1600 83V1000H0Z"/>
+<path fill="url(#light)" d="M0 160C480 26 1050 780 1600 120V1000H0Z"/>
+<path fill="url(#arc)" d="M0 162C480 28 1050 802 1600 120V1000H0Z"/>
+<path fill="url(#deep)" d="M0 305C664 138 788 1090 1600 308V1000H0Z"/>
+<path fill="url(#light)" d="M0 860C420 390 1000 950 1600 322V1000H0Z"/>
+<path fill="url(#crest)" d="M0 863C420 400 1000 950 1600 324V1000H0Z"/>
+<path fill="url(#arc)" d="M245 1000C465 580 1090 907 1600 420V1000Z"/>
+<path fill="url(#deep)" d="M595 1000C882 778 1247 917 1600 549V1000Z"/>
+</svg>

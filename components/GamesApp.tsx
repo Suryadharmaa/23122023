@@ -1,5 +1,6 @@
 'use client';
 
+import { Treasure } from '@/components/Collection';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Eye, RotateCcw, Trophy } from 'lucide-react';
 import './games.css';
@@ -96,7 +97,7 @@ export default function GamesApp() {
       <div className="games-side-note">Ketuk dua keping untuk menukar posisi. Bisa juga seret keping dengan mouse.</div>
     </aside>
     <main className="games-main">
-      <div className="games-heading"><div><small>LEVEL {levelIndex + 1} DARI {levels.length}</small><h2>{level.title}</h2><p>Susun kembali foto kucing ini.</p></div><span className="games-difficulty">{level.columns} × {level.rows}</span></div>
+      <div className="games-heading"><div><small>LEVEL {levelIndex + 1} DARI {levels.length}</small><h2>{level.title}</h2><p>Susun kembali foto kucing ini.</p></div><Treasure place="games"/><span className="games-difficulty">{level.columns} × {level.rows}</span></div>
       <div className="games-play-area">
         <div className="games-board-wrap">
           <div className={`games-board ${solved ? 'is-solved' : ''}`} style={{ gridTemplateColumns: `repeat(${level.columns}, 1fr)`, gridTemplateRows: `repeat(${level.rows}, minmax(0, 1fr))` }} aria-label={`Puzzle ${level.title}, ${level.columns} kali ${level.rows} keping`}>

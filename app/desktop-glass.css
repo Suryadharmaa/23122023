@@ -1,0 +1,114 @@
+.desktop {
+  --radius-window:24px; --radius-menu:18px; --radius-widget:24px; --radius-dock:27px;
+  --glass:rgba(247,249,255,.66); --rim:#ffffffa6;
+  --pane:rgba(255,255,255,.56); --label-secondary:#646872;
+  --shadow-window:0 28px 76px #03133542,0 5px 18px #11224426,0 0 0 1px #15304b25;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;
+}
+.desktop.dark { --glass:#202534bb; --rim:#ffffff26; --pane:#4144537a; --label-secondary:#b4b7c3; }
+.desktop.solid { --glass:var(--system-bg); --pane:var(--window-bg); }
+.desktop .menu-bar {background:linear-gradient(#07133185,#081b305a);backdrop-filter:blur(18px) saturate(1.3);box-shadow:none;font-size:13px;text-shadow:0 1px 4px #10234580}
+.desktop .menu-trigger,.desktop .menu-right>button {border-radius:10px}
+.desktop .menu-right {gap:4px}
+.desktop .menu-right .hc-menu {background:#ffffff21;border:1px solid #ffffff47;padding:1px 10px;border-radius:20px;font-size:12px}
+.desktop .menu-right .hc-menu:hover {background:#ffffff42}
+.desktop .dock {border-color:#ffffff7d;background:linear-gradient(145deg,#f7faff52,#e1f3ff36);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 2px #fff8,inset 0 -1px 2px #ffffff47,0 10px 32px #00133740,0 0 0 1px #0c164226}
+.desktop .dock-item {transition:transform .25s cubic-bezier(.2,.8,.2,1.2)}
+.desktop .app-icon {border-radius:25%;position:relative;box-shadow:0 3px 5px #0c16423d,inset 0 1px 2px #fff8,inset 0 -2px 4px #0002}
+.desktop .app-icon::after {position:absolute;content:'';inset:1px;border-radius:inherit;border:1px solid #fff3;background:linear-gradient(163deg,#ffffff36,transparent 46%)}
+.desktop .dock-item i {background:#fffe;box-shadow:0 1px 3px #08183266}
+.desktop .icon-music {background:linear-gradient(#ff676f,#f0144a)}
+.desktop .icon-settings {background:linear-gradient(#e6e9f2,#939eaf);color:#354258}
+.desktop .icon-games {background:linear-gradient(150deg,#ffc53c,#fe653a 45%,#d42e90)}
+.desktop .icon-pet {background:linear-gradient(145deg,#6addc3,#078677)}
+.desktop .icon-spotify {background:linear-gradient(#3dee80,#13bd54)}
+.desktop .icon-finder {background:linear-gradient(100deg,#0598f9 46%,#e4f7ff 47%);border:none}
+.desktop .folder-icon {position:relative;filter:drop-shadow(0 3px 4px #08173642)}
+.desktop .folder-icon::after {content:'';position:absolute;inset:14px 2px 5px;background:linear-gradient(#8dd8ff,#41a6fc);border-radius:4px;border-top:1px solid #def6ff;box-shadow:0 -2px 0 #dbedffcc}
+.desktop .desktop-item-label {font-weight:600;text-shadow:0 1px 4px #001233bb}
+.desktop .widget {border:1px solid #ffffff70;box-shadow:inset 0 1px 2px #fff6,0 8px 24px #001b432e;transition:transform .22s}
+.desktop .widget:hover {transform:translateY(-2px)}
+.desktop .widget-calendar,.desktop .widget-playing {background:var(--glass);backdrop-filter:blur(20px) saturate(1.6);color:var(--label-primary)}
+.desktop .widget-playing em {color:var(--label-secondary)}
+.desktop .widget-calendar strong {font-weight:300;letter-spacing:-.06em}
+.desktop .widget-month {color:#b72646}
+.desktop.dark .widget-month {color:#ff97a6}
+.desktop .mac-window {background:var(--glass);backdrop-filter:blur(26px) saturate(1.35);border-color:var(--rim);box-shadow:inset 0 1px 1px var(--rim),var(--shadow-window);animation:desk-arrive .28s cubic-bezier(.18,.8,.24,1)}
+@keyframes desk-arrive {from {opacity:0;transform:translateY(14px) scale(.965)}}
+.desktop .mac-window:not(.active) {backdrop-filter:none;background:var(--system-bg);box-shadow:0 10px 24px #06133133;filter:none}
+.desktop .mac-window.minimized {visibility:hidden}
+.desktop .window-titlebar {background:transparent;border:none;height:51px;padding-inline:18px}
+.desktop .window-title {font-weight:650;font-size:14px;letter-spacing:-.02em}
+.desktop .traffic {padding:6px 8px;border-radius:24px;background:var(--pane);box-shadow:0 1px 2px #0c164215}
+.desktop .window-title-actions:not(:empty) {background:var(--pane);border-radius:24px;padding:3px 5px;box-shadow:0 1px 3px #1020421a}
+.desktop .window-title-actions button,.desktop .content-toolbar button {border-radius:18px}
+.desktop .mac-window .app-sidebar,.desktop .games-app,.desktop .games-sidebar {background:transparent;border:0;backdrop-filter:none}
+.desktop .app-sidebar {padding-top:8px}
+.desktop .app-content,.desktop .games-main {border-radius:17px 0 0;background:var(--window-bg)}
+.desktop .side-row,.desktop .games-level {border-radius:11px;transition:background .16s}
+.desktop .side-row {height:33px}
+.desktop .side-row svg {color:var(--accent)}
+.desktop .side-row.selected {color:var(--label-primary);background:var(--pane);box-shadow:0 1px 4px #17275310}
+.desktop [data-app=music] .side-row svg {color:#f53963}
+.desktop [data-app=settings] .side-row:nth-child(3n) svg {color:#ce5488}
+.desktop [data-app=settings] .side-row:nth-child(3n+1) svg {color:#178d6b}
+.desktop .finder-scroll>.hc-treasure,.desktop .photos-scroll>.hc-treasure {float:right;margin:19px 24px 0 4px}
+.desktop .finder-lead,.desktop .photos-heading {padding-right:6px}
+.desktop .file-item,.desktop .photo-cell,.desktop .photo-cell img {border-radius:12px}
+.desktop .file-item:hover {background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.desktop .feature-album {background:radial-gradient(ellipse at 10% 20%,#ff9784,transparent 65%),linear-gradient(120deg,#e73366,#602055);border-radius:22px}
+.desktop .album-art,.desktop .settings-row,.desktop .settings-group,.desktop .games-panel,.desktop .games-board-wrap {border-radius:16px}
+.desktop .feature-album button:not(.hc-treasure),.desktop .settings-action,.desktop .search-box,.desktop .settings-search,.desktop .track-row {border-radius:22px}
+.desktop .player {background:var(--pane);border-radius:19px;margin:6px 10px 10px;box-shadow:0 2px 12px #13224114;border:1px solid var(--separator)}
+.desktop .spotify-app {background:#111820ce;border-radius:18px 18px 0 0}
+.desktop .spotify-sidebar {background:#080f1766;border:none}
+.desktop .spotify-main {border-radius:17px 17px 0 0;background:radial-gradient(ellipse at 65% 0%,#1c5844,#142824 46%,#10181b)}
+.desktop .spotify-main>.hc-treasure {align-self:flex-end;flex:none}
+.desktop .spotify-player-panel,.desktop .spotify-empty,.desktop .spotify-add {border-radius:19px}
+.desktop .pet-app {border-radius:18px 18px 0 0;background:#fff9f0ed}
+.desktop .pet-sidebar {background:#ecdbbf59;border:0}
+.desktop .pet-level {border-radius:15px}
+.desktop .pet-header {flex-wrap:wrap}
+.desktop .pet-primary,.desktop .pet-action-row button,.desktop .pet-foods button {border-radius:20px}
+.desktop .games-difficulty,.desktop .games-actions button {border-radius:20px}
+.desktop .control-center,.desktop .miniplayer,.desktop .spotlight,.desktop .menu-popover {border-radius:19px;border:1px solid var(--rim);background:var(--popover-bg)}
+.desktop.solid :is(.mac-window,.widget,.dock,.menu-bar,.hc-book) {backdrop-filter:none}
+.desktop.solid .dock,.desktop.solid .menu-bar {background:#293142}
+@media(hover:hover) and (min-width:801px){
+  .desktop .dock-item.magnify:hover {transform:translateY(-9px) scale(1.22)}
+  .desktop .dock-item.magnify:has(+ .magnify:hover),.desktop .dock-item.magnify:hover + .magnify {transform:translateY(-4px) scale(1.08)}
+}
+@media(max-width:800px){
+  .desktop .menu-right .hc-menu span {display:none}
+  .desktop .menu-right {gap:0}
+  .desktop .menu-right button[aria-label="Control Center"] {display:flex}
+  .desktop .menu-right button[aria-label="Search"] {display:none}
+  .desktop .mac-window {border-radius:16px;min-height:0}
+  .desktop .window-titlebar {height:45px;padding-inline:10px}
+  .desktop .window-title {font-size:12px}
+  .desktop .app-content {border-radius:13px 0 0}
+}
+@media(max-width:560px){
+  .desktop .finder-scroll>.hc-treasure,.desktop .photos-scroll>.hc-treasure {margin:12px 8px 0 0}
+  .desktop .finder-lead>span,.desktop .games-difficulty {display:none}
+  .desktop .window-title-actions {max-width:34%}
+  .desktop .player {margin:3px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .desktop .feature-album {padding:12px;gap:10px}
+  .desktop .feature-album h3 {font-size:18px}
+  .desktop .feature-album .album-art {width:60px;height:60px}
+  .desktop .games-heading {gap:4px}
+  .desktop .menu-bar .active-app-label {max-width:94px;overflow:hidden;text-overflow:ellipsis}
+  .desktop .dock-item .icon-photos svg {max-width:95%;max-height:95%}
+}
+@media(prefers-reduced-motion:reduce){
+  .desktop * {transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+@media(max-width:560px){
+  .desktop .pet-app {grid-template-columns:90px minmax(0,1fr)}
+  .desktop .pet-sidebar {padding-inline:4px}
+  .desktop .pet-header>div:first-child {min-width:0;flex:1}
+  .desktop .pet-header input {max-width:100%}
+  .desktop .pet-header>.pet-level {flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .desktop .pet-header>.pet-level>span {margin:0}
+  .desktop .pet-xp-track {flex:1}
+}
