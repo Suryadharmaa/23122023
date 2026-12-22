@@ -42,7 +42,7 @@ export default function AnniversaryOpening({ photos, reducedMotion, onDone }: Pr
         {opened ? (
           <section className="anniversary-reveal">
             <p className="anniversary-date"><time dateTime="2023-12-23">23 Desember 2023</time></p>
-            <h1 id="anniversary-reveal-title" ref={revealHeading} tabIndex={-1}>Selamat hari jadi.</h1>
+            <h1 id="anniversary-reveal-title" ref={revealHeading} tabIndex={-1}>Happy 3rd Anniversary!</h1>
             {openingPhotos.length > 0 && (
               <div className="anniversary-photo-strip">
                 {openingPhotos.map(photo => (
@@ -59,7 +59,7 @@ export default function AnniversaryOpening({ photos, reducedMotion, onDone }: Pr
         ) : (
           <section className="anniversary-invitation">
             <p className="anniversary-date"><time dateTime="2023-12-23">23 Desember 2023</time></p>
-            <h1 id="anniversary-opening-title">Untuk kita.</h1>
+            <h1 id="anniversary-opening-title">3 years!!</h1>
             <button type="button" className="anniversary-open-envelope" onClick={() => setOpened(true)}>
               <span className="anniversary-envelope" aria-hidden="true">
                 <span className="anniversary-envelope-flap" />

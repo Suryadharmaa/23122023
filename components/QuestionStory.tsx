@@ -138,10 +138,10 @@ export default function QuestionStory({ onClose, reducedMotion, volume }: { onCl
             <p className="qs-kicker">23 Desember 2023 · 23 Desember 2026</p>
             <h1 ref={heading} tabIndex={-1}>{story.opening.title} <em>{story.opening.emphasis}</em></h1>
             <p className="qs-subtitle">{story.opening.subtitle}</p>
-            <button className="qs-primary" onClick={() => { if (audioError) startMusic(); go(1); }}>Mulai cerita kita <ArrowRight size={19}/></button>
+            <button className="qs-primary" onClick={() => { if (audioError) startMusic(); go(1); }}>Click <ArrowRight size={19}/></button>
           </>}
           {chapter === 1 && <>
-            <h1 ref={heading} tabIndex={-1}>Potongan kenangan.</h1>
+            <h1 ref={heading} tabIndex={-1}>Foto-foto Favorit Aku</h1>
             {selected ? <>
               <div className="qs-gallery">
                 <button className="qs-gallery-arrow" onClick={() => move(-1)} disabled={photos.length < 2} aria-label="Foto sebelumnya"><ChevronLeft/></button>
@@ -158,11 +158,11 @@ export default function QuestionStory({ onClose, reducedMotion, volume }: { onCl
             </> : <div className="qs-photo-empty">Foto akan ditambahkan di sini.</div>}
           </>}
           {chapter === 2 && <>
-            <h1 ref={heading} tabIndex={-1}>Tanggal yang berarti.</h1>
+            <h1 ref={heading} tabIndex={-1}>Tanggal nya masih sama</h1>
             <div className="qs-timeline">{[...story.moments].sort((a,b) => a.date.localeCompare(b.date)).map((moment, i) => <article key={i} style={{ '--qs-delay': `${Math.min(i, 10) * 130}ms` } as React.CSSProperties}><span className="qs-timeline-dot"/><time dateTime={moment.date}>{dateLabel(moment.date)}</time><h2>{moment.title}</h2>{moment.description && <p>{moment.description}</p>}</article>)}</div>
           </>}
           {chapter === 3 && <>
-            <h1 ref={heading} tabIndex={-1} className={stage === 'sealed' ? '' : stage === 'opening' ? 'qs-leaving' : 'qs-visually-hidden'}>Surat untukmu.</h1>
+            <h1 ref={heading} tabIndex={-1} className={stage === 'sealed' ? '' : stage === 'opening' ? 'qs-leaving' : 'qs-visually-hidden'}>For u.</h1>
             {!hunt.unlocked ? <LetterLock onSearch={() => {
               hunt.setResumePhoto(photo);
               close();

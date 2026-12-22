@@ -55,7 +55,7 @@ export function LetterPaper({ photo }: { photo?: StoryPhoto }) {
     <div className="qs-postscript">
       <button type="button" aria-expanded={revealed} aria-controls="qs-keepsake"
         onClick={() => setRevealed(v => !v)}>
-        {revealed ? 'Lipat kembali' : 'P.S. Ada satu lagi'} <ChevronDown size={16}/>
+        {revealed ? 'Love you baby, wish u all the best!' : 'Cek inii'} <ChevronDown size={16}/>
       </button>
       <div id="qs-keepsake" hidden={!revealed}>
         {revealed && <figure ref={keepsake}>
